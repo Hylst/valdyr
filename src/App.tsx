@@ -110,7 +110,7 @@ export default function App() {
   const uiHiddenBottom = immersive ? 'opacity-0 pointer-events-none translate-y-5 scale-[0.97]' : 'opacity-100 pointer-events-auto translate-y-0 scale-100';
 
   return (
-    <div
+    <main
       style={{ fontFamily: "'Plus Jakarta Sans', system-ui, -apple-system, Segoe UI, Roboto, sans-serif" }}
       className="relative h-[100dvh] w-full bg-[#f0dbc0] text-zinc-900 overflow-hidden antialiased"
     >
@@ -163,7 +163,7 @@ export default function App() {
       {/* ─── Immersive Toggle Button (always visible) ─── */}
       <button
         onClick={() => setImmersive(v => !v)}
-        aria-label={immersive ? "Afficher l'interface" : 'Activer le mode immersif'}
+        aria-label={immersive ? "Afficher l'interface" : 'Mode immersif'}
         title={immersive ? 'Afficher l\'interface (H)' : 'Mode immersif (H)'}
         className={`absolute z-50 min-w-11 min-h-11 rounded-[16px] shadow-lg border transition-all duration-300 flex items-center gap-2 cursor-pointer ${
           immersive
@@ -176,7 +176,7 @@ export default function App() {
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
             </svg>
-            <span className="hidden md:inline text-[13px] font-[600]">Afficher UI</span>
+            <span className="hidden md:inline text-[13px] font-[600]">Afficher l'interface</span>
           </>
         ) : (
           <>
@@ -187,13 +187,12 @@ export default function App() {
               <line x1="2" y1="2" x2="22" y2="22"/>
             </svg>
             <span className="hidden md:inline text-[12.5px] font-[600]">Mode immersif</span>
-            <kbd className="hidden md:inline-block ml-1 px-1.5 py-[1px] rounded bg-white/15 text-[10.5px]">H</kbd>
           </>
         )}
       </button>
 
       {/* ─── Top Bar ─── */}
-      <header className={`pointer-events-none absolute inset-x-0 top-0 z-30 ${uiTransition} ${uiHiddenTop}`}>
+      <header className={`pointer-events-none absolute inset-x-0 top-0 z-30 ${uiTransition} ${uiHiddenTop}`} inert={immersive ? true : undefined}>
         <div className="mx-auto flex w-full max-w-[1320px] items-center justify-between px-4 md:px-10 pt-[18px] md:pt-[26px]">
           <div className="flex items-center gap-5">
             <div className="h-[40px] w-[40px] md:h-[46px] md:w-[46px] rounded-[15px] bg-[#151315] text-amber-100 flex items-center justify-center shadow-lg shadow-black/20">
@@ -219,7 +218,7 @@ export default function App() {
       </header>
 
       {/* ─── Left Info Card ─── */}
-      <div className={`absolute left-3 md:left-10 top-[92px] md:top-[140px] z-20 w-[min(380px,calc(100vw-24px))] ${uiTransition} ${uiHiddenLeft}`}>
+      <div className={`absolute left-3 md:left-10 top-[92px] md:top-[140px] z-20 w-[min(380px,calc(100vw-24px))] ${uiTransition} ${uiHiddenLeft}`} inert={immersive ? true : undefined}>
         <div className="rounded-[28px] bg-[#fdf7ef]/88 backdrop-blur-xl border border-white/80 shadow-[0_26px_80px_rgba(105,69,35,0.19)] px-4 md:px-[27px] py-4 md:py-[24px]">
           <div className="flex items-start justify-between gap-4">
             <div>
@@ -330,7 +329,7 @@ export default function App() {
 
       {/* ─── Right Control Panel ─── */}
       {showHelp && (
-        <aside className={`hidden md:block absolute right-5 md:right-10 top-[118px] md:top-[140px] z-20 w-[min(360px,calc(100vw-40px))] ${uiTransition} ${uiHiddenRight}`}>
+        <aside className={`hidden md:block absolute right-5 md:right-10 top-[118px] md:top-[140px] z-20 w-[min(360px,calc(100vw-40px))] ${uiTransition} ${uiHiddenRight}`} inert={immersive ? true : undefined}>
           <div className="rounded-[26px] bg-zinc-950/90 text-amber-50 backdrop-blur-xl border border-white/10 shadow-[0_20px_80px_rgba(0,0,0,0.45)] px-5 py-5">
             <div className="flex items-center justify-between">
               <div className="text-[11px] font-[700] tracking-widest text-amber-300/95">CONTRÔLES DE VUE</div>
@@ -399,7 +398,7 @@ export default function App() {
                 <div key={s.label} className="flex items-center gap-3">
                   <span className="text-[11.5px] text-zinc-600 w-[52px]">{s.label}</span>
                   <input type="range" aria-label={`Volume ${s.label}`} min="0" max="1" step="0.01" value={s.val} onChange={e=>s.set(parseFloat(e.target.value))}
-                    className="flex-1 h-[5px] accent-zinc-900 cursor-pointer" />
+                    className="flex-1 h-11 accent-zinc-900 cursor-pointer" />
                   <span className="text-[11px] text-zinc-500 w-[32px] text-right font-[600]">{Math.round(s.val*100)}%</span>
                 </div>
               ))}
@@ -416,7 +415,7 @@ export default function App() {
       )}
 
       {/* ─── Bottom Dock ─── */}
-      <div className={`hidden md:block pointer-events-none absolute bottom-0 inset-x-0 z-20 ${uiTransition} ${uiHiddenBottom}`}>
+      <div className={`hidden md:block pointer-events-none absolute bottom-0 inset-x-0 z-20 ${uiTransition} ${uiHiddenBottom}`} inert={immersive ? true : undefined}>
         <div className="mx-auto w-full max-w-[1320px] px-6 md:px-10 pb-7 flex flex-col md:flex-row gap-4 md:items-end md:justify-between">
           <div className="rounded-[22px] bg-zinc-950/88 text-amber-50 px-5 py-4 shadow-[0_18px_64px_rgba(0,0,0,0.42)] border border-white/10 max-w-[700px]">
             <div className="text-[11px] font-[700] tracking-widest text-amber-300">SANCTUAIRE D'OBSIDIANNE</div>
@@ -451,9 +450,15 @@ export default function App() {
 
       {/* ─── Credits Modal ─── */}
       {showCredits && (
-        <div className="absolute inset-0 z-[90] flex items-center justify-center bg-black/50 backdrop-blur-sm" onClick={()=>setShowCredits(false)}>
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="credits-title"
+          className="absolute inset-0 z-[90] flex items-center justify-center bg-black/50 backdrop-blur-sm"
+          onClick={()=>setShowCredits(false)}
+        >
           <div className="rounded-[28px] bg-[#fdf7ef] px-8 py-7 max-w-[440px] w-[90vw] shadow-[0_24px_80px_rgba(0,0,0,0.35)]" onClick={e=>e.stopPropagation()}>
-            <div style={{ fontFamily: "'Fraunces', serif" }} className="text-[28px] font-[700] text-zinc-900">Crédits</div>
+            <div id="credits-title" style={{ fontFamily: "'Fraunces', serif" }} className="text-[28px] font-[700] text-zinc-900">Crédits</div>
             <div className="mt-4 text-[14.5px] text-zinc-700 leading-relaxed space-y-2.5">
               <p className="text-[16px]">
                 <b>Créateur :</b> <span className="text-amber-800 font-[700]">Geoffroy Streit (Hylst)</span>, avec IA
@@ -467,7 +472,7 @@ export default function App() {
               <p><b>Post-processing :</b> Bloom HDRI, ACES Filmic Tone Mapping</p>
               <p><b>UI :</b> Tailwind CSS, Fraunces + Fragment Mono + Plus Jakarta Sans</p>
             </div>
-            <button onClick={()=>setShowCredits(false)} className="mt-6 w-full rounded-[14px] bg-zinc-900 text-amber-100 py-2.5 font-[700] text-[14px] hover:bg-zinc-800 transition cursor-pointer">
+            <button onClick={()=>setShowCredits(false)} className="mt-6 inline-flex min-h-11 w-full items-center justify-center rounded-[14px] bg-zinc-900 text-amber-100 py-2.5 font-[700] text-[14px] hover:bg-zinc-800 transition cursor-pointer">
               Fermer
             </button>
           </div>
@@ -477,6 +482,6 @@ export default function App() {
       <style>{`
       html, body, #root { height: 100%; }
       `}</style>
-    </div>
+    </main>
   );
 }
